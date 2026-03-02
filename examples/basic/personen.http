@@ -1,0 +1,39 @@
+### List personen (namen zijn "Anoniem")
+GET http://localhost:8000/personen/
+X-User-Role: basic
+
+###
+
+### Get persoon (naam is "Anoniem", geen systemfields, geen _links)
+GET http://localhost:8000/personen/1
+X-User-Role: basic
+
+###
+
+### Get persoon die niet zichtbaar is (403)
+GET http://localhost:8000/personen/2
+X-User-Role: basic
+
+###
+
+### Get organisaties van persoon
+GET http://localhost:8000/personen/1/organisaties
+X-User-Role: basic
+
+###
+
+### Create persoon (403 - geen schrijfrechten)
+POST http://localhost:8000/personen/
+X-User-Role: basic
+Content-Type: application/json
+
+{
+  "naam": "Jan de Vries",
+  "zichtbaarheid": true,
+  "systemfields": {
+    "updated_by": {
+      "uri": "https://example.com/users/2",
+      "description": "Basic User"
+    }
+  }
+}
