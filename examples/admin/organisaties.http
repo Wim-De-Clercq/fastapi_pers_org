@@ -1,0 +1,67 @@
+### List organisaties
+GET http://localhost:8000/organisaties/
+X-User-Role: admin
+
+###
+
+### Create organisatie
+POST http://localhost:8000/organisaties/
+X-User-Role: admin
+Content-Type: application/json
+
+{
+  "naam": "Acme BV",
+  "systemfields": {
+    "updated_by": {
+      "uri": "https://example.com/users/1",
+      "description": "Admin User"
+    }
+  }
+}
+
+###
+
+### Get organisatie
+GET http://localhost:8000/organisaties/1
+X-User-Role: admin
+
+###
+
+### Update organisatie
+PUT http://localhost:8000/organisaties/1
+X-User-Role: admin
+Content-Type: application/json
+
+{
+  "naam": "Acme Nederland BV",
+  "systemfields": {
+    "updated_by": {
+      "uri": "https://example.com/users/1",
+      "description": "Admin User"
+    }
+  }
+}
+
+###
+
+### Delete organisatie
+DELETE http://localhost:8000/organisaties/1
+X-User-Role: admin
+
+###
+
+### Get personen van organisatie
+GET http://localhost:8000/organisaties/1/personen
+X-User-Role: admin
+
+###
+
+### Koppel persoon aan organisatie
+POST http://localhost:8000/organisaties/1/personen/1
+X-User-Role: admin
+
+###
+
+### Ontkoppel persoon van organisatie
+DELETE http://localhost:8000/organisaties/1/personen/1
+X-User-Role: admin
